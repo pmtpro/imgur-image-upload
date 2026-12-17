@@ -1,6 +1,6 @@
 <?php
 
-const ITEK = 1;
+define('_ACCESS', 1);
 
 include 'system/app.php';
 

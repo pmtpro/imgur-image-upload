@@ -4,7 +4,7 @@ if (!isset($_COOKIE['login'])) {
     exit('Not Access');
 }
 
-define('ITEK', 1);
+define('_ACCESS', 1);
 
 include 'system/app.php';
 

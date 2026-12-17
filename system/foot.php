@@ -1,4 +1,4 @@
-<?php if (!defined('ITEK')) {
+<?php if (!defined('_ACCESS')) {
     exit('Not Access');
 } ?>
 
