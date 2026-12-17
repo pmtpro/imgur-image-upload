@@ -1,12 +1,14 @@
 <?php
 
-if (!isset($_COOKIE['login'])) exit('Not Access');
+if (!isset($_COOKIE['login'])) {
+    exit('Not Access');
+}
 
-define('ITek', 1);
+define('ITEK', 1);
 
 include 'system/app.php';
 
-if (isset($_POST['ok'])){
+if (isset($_POST['ok'])) {
     setcookie('login', null, 0);
     session_destroy();
 

@@ -1,79 +1,81 @@
 <?php
 
-    if (!isset($_COOKIE['login'])) exit('Not Access');
+if (!isset($_COOKIE['login'])) {
+    exit('Not Access');
+}
 
-    const ITek = 1;
+const ITEK = 1;
 
-    include 'system/app.php';
+include 'system/app.php';
 
-    $title = 'Upload Ảnh';
-    include 'system/head.php';
+$title = 'Upload Ảnh';
+include 'system/head.php';
 
-    echo '<div class="menu">Upload Ảnh</div>';
+echo '<div class="menu">Upload Ảnh</div>';
 
-    if (isset($_POST['submit'])) {
-        if (!isset($_SESSION['token']) || !isset($_POST['token']) || $_SESSION['token'] != $_POST['token']) {
-            header('Location: up.php');
-            exit;
-        }
+if (isset($_POST['submit'])) {
+    if (!isset($_SESSION['token']) || !isset($_POST['token']) || $_SESSION['token'] != $_POST['token']) {
+        header('Location: up.php');
+        exit;
+    }
 
-        $img  = $_FILES['img'];
+    $img  = $_FILES['img'];
 
-        if (!empty($img['name'])) {
-            $tmp   = $img['tmp_name'];
-            $temp  = fopen($tmp, "r");
-            $data  = fread($temp, filesize($tmp));
-            $pvars = array('image' => base64_encode($data));
-        } else {
-            echo '<div class="content">Chưa chọn hình!</div>';
-        }
+    if (!empty($img['name'])) {
+        $tmp   = $img['tmp_name'];
+        $temp  = fopen($tmp, "r");
+        $data  = fread($temp, filesize($tmp));
+        $pvars = array('image' => base64_encode($data));
+    } else {
+        echo '<div class="content">Chưa chọn hình!</div>';
+    }
 
-        if (!empty($pvars)) {
-            $client_id = 'e5fa77e39f62d72';
-            $curl      = curl_init();
+    if (!empty($pvars)) {
+        $client_id = 'e5fa77e39f62d72';
+        $curl      = curl_init();
 
-            curl_setopt($curl, CURLOPT_URL, 'https://api.imgur.com/3/image.json');
-            curl_setopt($curl, CURLOPT_TIMEOUT, 60);
-            curl_setopt($curl, CURLOPT_HTTPHEADER, array('Authorization: Client-ID ' . $client_id));
-            curl_setopt($curl, CURLOPT_POST, 1);
-            curl_setopt($curl, CURLOPT_RETURNTRANSFER, 1);
-            curl_setopt($curl, CURLOPT_POSTFIELDS, $pvars);
+        curl_setopt($curl, CURLOPT_URL, 'https://api.imgur.com/3/image.json');
+        curl_setopt($curl, CURLOPT_TIMEOUT, 60);
+        curl_setopt($curl, CURLOPT_HTTPHEADER, array('Authorization: Client-ID ' . $client_id));
+        curl_setopt($curl, CURLOPT_POST, 1);
+        curl_setopt($curl, CURLOPT_RETURNTRANSFER, 1);
+        curl_setopt($curl, CURLOPT_POSTFIELDS, $pvars);
 
-            $out = curl_exec($curl);
-            curl_close($curl);
+        $out = curl_exec($curl);
+        curl_close($curl);
 
-            $pms = json_decode($out, true);
+        $pms = json_decode($out, true);
 
 
-            if (!empty($pms['data']['link'])) {
-                $url    = $pms['data']['link'];
-                $size   = intval($pms['data']['size']);
-                $width  = intval($pms['data']['width']);
-                $height = intval($pms['data']['height']);
+        if (!empty($pms['data']['link'])) {
+            $url    = $pms['data']['link'];
+            $size   = intval($pms['data']['size']);
+            $width  = intval($pms['data']['width']);
+            $height = intval($pms['data']['height']);
 
-                $db->prepare("INSERT INTO `images` SET
+            $db->prepare("INSERT INTO `images` SET
                 `url` = ?,
                 `time` = ?,
                 `size` = ?,
                 `width` = ?,
                 `height` = ?
             ")->execute([
-                    $url,
-                    time(),
-                    $size,
-                    $width,
-                    $height
-                ]);
+                $url,
+                time(),
+                $size,
+                $width,
+                $height
+            ]);
 
-                $id = $db->lastInsertId();
+            $id = $db->lastInsertId();
 
-                header('Location: index.php?id=' . $id);
-                exit;
-            } else {
-                echo '<div class="content">Ảnh lỗi</div>';
-            }
+            header('Location: index.php?id=' . $id);
+            exit;
+        } else {
+            echo '<div class="content">Ảnh lỗi</div>';
         }
     }
+}
 
     $token             = time();
     $_SESSION['token'] = $token;
@@ -86,4 +88,4 @@
         </form>
         </div>';
 
-    include 'system/foot.php';
+include 'system/foot.php';

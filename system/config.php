@@ -1,6 +1,8 @@
 <?php
 
-    if (!defined('ITek')) exit('Not Access');
+if (!defined('ITEK')) {
+    exit('Not Access');
+}
 
     error_reporting(-1);
 

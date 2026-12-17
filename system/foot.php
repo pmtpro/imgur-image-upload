@@ -1,4 +1,6 @@
-<?php if (!defined('ITek')) exit('Not Access'); ?>
+<?php if (!defined('ITEK')) {
+    exit('Not Access');
+} ?>
 
 <div class="logo">
 <span style="font-weight: 600; font-size: x-large">&copy; PMTpro</span>

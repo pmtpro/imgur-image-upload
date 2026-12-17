@@ -1,6 +1,8 @@
 <?php
 
-if(!defined('ITek')) exit('Not Access');
+if (!defined('ITEK')) {
+    exit('Not Access');
+}
 
 $title = isset($title) ? htmlspecialchars($title) : 'Upload ảnh';
 ?>
@@ -30,5 +32,7 @@ $title = isset($title) ? htmlspecialchars($title) : 'Upload ảnh';
 
 <div class="content">
 <img src="<?php echo IMG; ?>/icon/o.png" />
-<?php echo (!isset($_COOKIE['login']) ? '<a href="' . HOME . '/login.php">Đăng nhập</a>' : '<a href="' . HOME . '/exit.php">Đăng xuất</a>'); ?>
+<?php
+echo (!isset($_COOKIE['login']) ? '<a href="' . HOME . '/login.php">Đăng nhập</a>'
+    : '<a href="' . HOME . '/exit.php">Đăng xuất</a>'); ?>
 </div>

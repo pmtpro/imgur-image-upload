@@ -1,32 +1,32 @@
 <?php
 
-    if (isset($_COOKIE['login'])) {
+if (isset($_COOKIE['login'])) {
+    header('Location: index.php');
+    exit;
+}
+
+const ITEK = 1;
+
+
+include 'system/app.php';
+
+$title = 'Đăng nhập';
+include 'system/head.php';
+
+echo '<div class="menu">Đăng nhập</div>';
+
+if (isset($_POST['ok'])) {
+    $tk = trim($_POST['tk']);
+    $mk = trim($_POST['mk']);
+
+    if ($tk === AD_USER && $mk === AD_PASS) {
+        setcookie('login', 1, time() + 3600 * 24 * 30);
         header('Location: index.php');
         exit;
+    } else {
+        echo '<div class="content">Sai tài khoản hoặc mật khẩu!</div>';
     }
-
-    const ITek = 1;
-
-
-    include 'system/app.php';
-
-    $title = 'Đăng nhập';
-    include 'system/head.php';
-
-    echo '<div class="menu">Đăng nhập</div>';
-
-    if (isset($_POST['ok'])) {
-        $tk = trim($_POST['tk']);
-        $mk = trim($_POST['mk']);
-
-        if ($tk === AD_USER && $mk === AD_PASS) {
-            setcookie('login', 1, time() + 3600 * 24 * 30);
-            header('Location: index.php');
-            exit;
-        } else {
-            echo '<div class="content">Sai tài khoản hoặc mật khẩu!</div>';
-        }
-    }
+}
 
 
     echo '<div class="content">
@@ -37,4 +37,4 @@
         </form>
         </div>';
 
-    include 'system/foot.php';
+include 'system/foot.php';
