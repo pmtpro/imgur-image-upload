@@ -51,7 +51,7 @@
                 $width  = intval($pms['data']['width']);
                 $height = intval($pms['data']['height']);
 
-                $db->prepare("INSERT INTO `img` SET
+                $db->prepare("INSERT INTO `images` SET
                 `url` = ?,
                 `time` = ?,
                 `size` = ?,

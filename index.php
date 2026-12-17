@@ -17,13 +17,13 @@
 
         echo '<div class="menu">Xóa ảnh</div>';
 
-        $check = $db->query("SELECT COUNT(*) FROM `img` WHERE `id` = '$id'")->fetchColumn();
+        $check = $db->query("SELECT COUNT(*) FROM `images` WHERE `id` = '$id'")->fetchColumn();
 
         if (!$check) {
             echo '<div class="content">File ảnh không tồn tại!</div>';
         } else {
             if (isset($_POST['ok'])) {
-                $db->exec("DELETE FROM `img` WHERE `id` = '$id'");
+                $db->exec("DELETE FROM `images` WHERE `id` = '$id'");
                 header('Location: index.php');
                 exit;
             }
@@ -44,7 +44,7 @@
 
             echo '<div class="menu">Thông tin</div>';
 
-            $stmt = $db->query("SELECT * FROM `img` WHERE `id` = '$id'");
+            $stmt = $db->query("SELECT * FROM `images` WHERE `id` = '$id'");
 
             if (!$stmt->rowCount()) {
                 echo '<div class="content">File ảnh không tồn tại hoặc đã bị xóa!</div>';
@@ -80,13 +80,13 @@
             $title = 'Upload Ảnh';
             include 'system/head.php';
 
-            $total = $db->query("SELECT COUNT(*) FROM `img`")->fetchColumn();
+            $total = $db->query("SELECT COUNT(*) FROM `images`")->fetchColumn();
             echo '<div class="menu">Thư viện ảnh (<b>' . $total . '</b>)</div>';
 
             if (!$total) {
                 echo '<div class="content">Không có gì!</div>';
             } else {
-                $reg = $db->query("SELECT * FROM `img` ORDER BY `time` DESC LIMIT $start, $kmess");
+                $reg = $db->query("SELECT * FROM `images` ORDER BY `time` DESC LIMIT $start, $kmess");
                 echo '<div class="content">';
 
                 while ($res = $reg->fetch()) {
