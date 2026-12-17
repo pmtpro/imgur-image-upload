@@ -14,8 +14,8 @@ if (!defined('_ACCESS')) {
 
     /** Url */
     define('HOME', $_SERVER['REQUEST_SCHEME'] . '://' . $_SERVER['SERVER_NAME']);
-    const CSS = HOME . '/asset/css';
-    const IMG = HOME . '/asset/images';
+    const CSS = HOME . '/css';
+    const IMG = HOME . '/images';
 
     /** Database */
     const DB_HOST = 'localhost';
