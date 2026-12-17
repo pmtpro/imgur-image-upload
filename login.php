@@ -8,10 +8,10 @@ if (isset($_COOKIE['login'])) {
 define('_ACCESS', 1);
 
 
-include 'system/app.php';
+require 'system/app.php';
 
 $title = 'Đăng nhập';
-include 'system/head.php';
+require 'system/head.php';
 
 echo '<div class="menu">Đăng nhập</div>';
 
@@ -37,4 +37,4 @@ if (isset($_POST['ok'])) {
         </form>
         </div>';
 
-include 'system/foot.php';
+require 'system/foot.php';

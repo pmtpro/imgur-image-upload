@@ -6,7 +6,7 @@ if (!isset($_COOKIE['login'])) {
 
 define('_ACCESS', 1);
 
-include 'system/app.php';
+require 'system/app.php';
 
 if (isset($_POST['ok'])) {
     setcookie('login', null, 0);
@@ -18,7 +18,7 @@ if (isset($_POST['ok'])) {
 
 
 $title = 'Đăng xuất';
-include 'system/head.php';
+require 'system/head.php';
 
 echo '<div class="menu">Đăng xuất</div>';
 echo '<div class="content">
@@ -28,4 +28,4 @@ echo '<div class="content">
     </form>
     </div>';
 
-include 'system/foot.php';
+require 'system/foot.php';

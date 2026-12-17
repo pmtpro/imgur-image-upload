@@ -6,10 +6,10 @@ if (!isset($_COOKIE['login'])) {
 
 define('_ACCESS', 1);
 
-include 'system/app.php';
+require 'system/app.php';
 
 $title = 'Upload Ảnh';
-include 'system/head.php';
+require 'system/head.php';
 
 echo '<div class="menu">Upload Ảnh</div>';
 
@@ -88,4 +88,4 @@ if (isset($_POST['submit'])) {
         </form>
         </div>';
 
-include 'system/foot.php';
+require 'system/foot.php';

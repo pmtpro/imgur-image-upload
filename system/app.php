@@ -4,7 +4,7 @@ if (!defined('_ACCESS')) {
     exit('Not Access');
 }
 
-include 'config.php';
+require 'config.php';
 
 $act   = isset($_GET['act']) ? trim($_GET['act']) : '';
 $kmess = 12;
