@@ -2,7 +2,7 @@
 
 define('_ACCESS', 1);
 
-require 'system/app.php';
+require __DIR__ . '/system/app.php';
 
 $id = isset($_GET['id']) ? intval($_GET['id']) : 0;
 
@@ -15,7 +15,7 @@ if ($act == 'del') {
     //Delete IMG
 
     $title = 'Xóa Ảnh';
-    require 'system/head.php';
+    require __DIR__ . '/system/head.php';
 
     echo '<div class="menu">Xóa ảnh</div>';
 
@@ -42,7 +42,7 @@ if ($act == 'del') {
         //Info IMG
 
         $title = 'Thông tin ảnh';
-        require 'system/head.php';
+        require __DIR__ . '/system/head.php';
 
         echo '<div class="menu">Thông tin</div>';
 
@@ -81,7 +81,7 @@ if ($act == 'del') {
         //Index IMG
 
         $title = 'Upload Ảnh';
-        require 'system/head.php';
+        require __DIR__ . '/system/head.php';
 
         $total = $db->query("SELECT COUNT(*) FROM `images`")->fetchColumn();
         echo '<div class="menu">Thư viện ảnh (<b>' . $total . '</b>)</div>';
@@ -110,4 +110,4 @@ if ($act == 'del') {
     }
 }
 
-require 'system/foot.php';
+require __DIR__ . '/system/foot.php';

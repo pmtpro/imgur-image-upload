@@ -8,7 +8,7 @@ if (PHP_VERSION_ID < 80300) {
     exit('PHP 8.3 or later is required.');
 }
 
-require 'config.php';
+require __DIR__ . '/config.php';
 
 $act   = isset($_GET['act']) ? trim($_GET['act']) : '';
 $kmess = 12;
