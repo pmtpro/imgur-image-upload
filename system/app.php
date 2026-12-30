@@ -4,8 +4,8 @@ if (!defined('_ACCESS')) {
     exit('Not Access');
 }
 
-if (PHP_VERSION_ID < 80300) {
-    exit('PHP 8.3 or later is required.');
+if (PHP_VERSION_ID < 80100) {
+    exit('PHP 8.1 or later is required.');
 }
 
 require __DIR__ . '/config.php';
